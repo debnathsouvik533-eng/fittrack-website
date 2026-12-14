@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101410" />
+  <title>FitTrack — Your Personal Fitness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FitTrack home"><span class="brand-mark">F</span><span>fit<span class="green">track</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-page="workouts"><span>◈</span>Workouts</button>
+        <button class="nav-item" data-page="nutrition"><span>◉</span>Nutrition</button>
+        <button class="nav-item" data-page="progress"><span>⌁</span>My progress</button>
+      </nav>
+      <div class="side-label space-top">PERSONAL</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="goals"><span>◎</span>My goals</button>
+        <button class="nav-item" data-page="profile"><span>♙</span>Profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="coach-card"><div class="coach-icon">✦</div><strong>Stay consistent.</strong><p>Small steps create big changes.</p><div class="coach-line"><span></span></div><small>YOUR JOURNEY, YOUR PACE</small></div>
+        <div class="user-mini"><div class="avatar">A</div><div><strong id="sideName">Alex Morgan</strong><small>Fitness enthusiast</small></div><button class="dots" aria-label="Profile options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-btn" title="Notifications">♧<i></i></button><button class="top-avatar" id="topAvatar">A</button></div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">MONDAY, LET'S MAKE IT COUNT</p><h1>Good to see you, <span id="welcomeName">Alex</span> <span class="wave">✦</span></h1><p class="muted">Your health journey is built one day at a time. Keep showing up.</p></div><button class="primary-btn" data-go="workouts">＋ Start a workout</button></div>
+        <div class="hero-card"><div class="hero-copy"><span class="pill"><span class="live-dot"></span> YOUR DAILY SNAPSHOT</span><h2>Progress is<br><em>earned,</em> not given.</h2><p>You've got this. Stay focused on your goals and let today's effort become tomorrow's strength.</p><button class="hero-btn" data-go="goals">View my goals <span>→</span></button></div><div class="hero-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-number">07<small>DAY STREAK</small></div><div class="art-tag">CONSISTENCY<br><b>IS KEY</b></div></div><div class="hero-glow"></div></div>
+        <div class="section-heading"><div><h2>Today's activity</h2><p class="muted">Your daily performance at a glance</p></div><span class="date-chip">Today <span>⌄</span></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon lime">♨</span><span class="trend">↗ 8.2%</span></div><p>Calories burned</p><div class="stat-value"><strong id="caloriesStat">486</strong><small>kcal</small></div><div class="mini-progress"><span style="width:68%"></span></div><small class="stat-foot">68% of 700 kcal goal</small></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon teal">⌁</span><span class="trend">↗ 12.4%</span></div><p>Steps taken</p><div class="stat-value"><strong id="stepsStat">6,240</strong><small>steps</small></div><div class="mini-progress teal-bar"><span style="width:62%"></span></div><small class="stat-foot">62% of 10,000 steps</small></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">◷</span><span class="trend">↗ 4.6%</span></div><p>Workout time</p><div class="stat-value"><strong id="minutesStat">42</strong><small>min</small></div><div class="mini-progress orange-bar"><span style="width:70%"></span></div><small class="stat-foot">70% of 60 min goal</small></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">♧</span><span class="trend">On track</span></div><p>Water intake</p><div class="stat-value"><strong id="waterStat">1.5</strong><small>L</small></div><div class="mini-progress purple-bar"><span id="waterProgress" style="width:50%"></span></div><small class="stat-foot">Goal: 3.0 litres</small></article>
+        </div>
+        <div class="dashboard-lower">
+          <article class="panel activity-panel"><div class="panel-head"><div><h3>Weekly activity</h3><p class="muted">Your movement over the last 7 days</p></div><span class="select-chip">This week ⌄</span></div><div class="chart-legend"><span><i class="legend-dot"></i> Activity minutes</span><b>Avg. 38 min</b></div><div class="bar-chart" id="weeklyChart"><div class="chart-y"><span>60</span><span>45</span><span>30</span><span>15</span><span>0</span></div><div class="chart-bars"><div class="grid-lines"><i></i><i></i><i></i><i></i></div><div class="bar-col"><b style="height:48%"></b><small>Mon</small></div><div class="bar-col"><b style="height:70%"></b><small>Tue</small></div><div class="bar-col"><b style="height:58%"></b><small>Wed</small></div><div class="bar-col"><b style="height:85%"></b><small>Thu</small></div><div class="bar-col"><b style="height:63%"></b><small>Fri</small></div><div class="bar-col"><b style="height:38%"></b><small>Sat</small></div><div class="bar-col today-bar"><b style="height:70%"></b><small>Sun</small></div></div></div></article>
+          <article class="panel goal-panel"><div class="panel-head"><div><h3>Daily goal</h3><p class="muted">You're making progress</p></div><button class="more-btn">···</button></div><div class="goal-ring"><div><strong>68<span>%</span></strong><small>COMPLETED</small></div></div><div class="goal-summary"><div><span class="goal-bullet"></span><span>Calories goal</span><b>486 / 700</b></div><div><span class="goal-bullet steps"></span><span>Steps goal</span><b>6.2k / 10k</b></div><div><span class="goal-bullet time"></span><span>Active time</span><b>42 / 60 min</b></div></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Recommended for you</h2><p class="muted">A little movement goes a long way</p></div><button class="text-btn" data-go="workouts">Explore all workouts →</button></div>
+        <div class="recommend-grid" id="dashboardWorkouts"></div>
+      </section>
+
+      <section class="page" id="workouts">
+        <div class="page-title"><div><p class="eyebrow">MOVE WITH PURPOSE</p><h1>Find your <em>strong.</em></h1><p class="muted">Choose a session that matches your energy today.</p></div><span class="round-icon">◈</span></div>
+        <div class="filter-row" id="workoutFilters"><button class="filter active" data-filter="All">All workouts</button><button class="filter" data-filter="Strength">Strength</button><button class="filter" data-filter="Cardio">Cardio</button><button class="filter" data-filter="Core">Core</button><button class="filter" data-filter="Home">Home</button></div>
+        <div class="workout-grid" id="workoutGrid"></div>
+      </section>
+
+      <section class="page" id="nutrition">
+        <div class="page-title"><div><p class="eyebrow">FUEL YOUR BODY</p><h1>Eat well. Feel <em>better.</em></h1><p class="muted">Build healthy habits, one meal at a time.</p></div><span class="round-icon">◉</span></div>
+        <div class="nutrition-top">
+          <article class="panel calorie-panel"><div class="panel-head"><div><h3>Daily calories</h3><p class="muted">Your nutrition overview</p></div><span class="select-chip">Today ⌄</span></div><div class="calorie-content"><div class="calorie-ring"><div><strong id="calorieTotal">1,420</strong><small>kcal eaten</small></div></div><div class="calorie-details"><div><span>Daily target</span><b>2,200 kcal</b></div><div><span>Remaining</span><b class="green" id="remainingCalories">780 kcal</b></div><div class="mini-progress"><span id="calorieProgress" style="width:65%"></span></div></div></div></article>
+          <article class="panel macros-panel"><div class="panel-head"><div><h3>Macronutrients</h3><p class="muted">Daily breakdown</p></div></div><div class="macro-row"><div class="macro-label"><span class="macro-dot protein"></span>Protein <b id="proteinVal">86g</b></div><div class="macro-track"><span style="width:72%" class="protein-fill"></span></div><small>120g goal</small></div><div class="macro-row"><div class="macro-label"><span class="macro-dot carbs"></span>Carbs <b id="carbsVal">145g</b></div><div class="macro-track"><span style="width:58%" class="carbs-fill"></span></div><small>250g goal</small></div><div class="macro-row"><div class="macro-label"><span class="macro-dot fats"></span>Fats <b id="fatsVal">48g</b></div><div class="macro-track"><span style="width:69%" class="fats-fill"></span></div><small>70g goal</small></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Today's meals</h2><p class="muted">Keep track of what fuels you</p></div><button class="primary-btn small-btn" id="addMealBtn">＋ Add food</button></div>
+        <div class="meal-list" id="mealList"></div>
+        <div class="section-heading"><div><h2>Stay hydrated</h2><p class="muted">A simple way to support your day</p></div></div>
+        <article class="panel hydration-panel"><div><span class="stat-icon teal">♧</span><h3><span id="hydrationText">1.5</span> <small>/ 3.0 litres</small></h3><p class="muted">Your daily water intake</p></div><div class="water-cups" id="waterCups"></div><button class="outline-btn" id="addWater">＋ Add 250 ml</button></article>
+      </section>
+
+      <section class="page" id="progress">
+        <div class="page-title"><div><p class="eyebrow">YOUR WORK, YOUR RESULTS</p><h1>Look how far you've <em>come.</em></h1><p class="muted">Every small improvement deserves to be celebrated.</p></div><span class="round-icon">⌁</span></div>
+        <div class="stats-grid progress-stats"><article class="stat-card"><p>Current weight</p><div class="stat-value"><strong id="currentWeightStat">72.4</strong><small>kg</small></div><small class="stat-foot">Updated today</small></article><article class="stat-card"><p>Target weight</p><div class="stat-value"><strong id="targetWeightStat">68.0</strong><small>kg</small></div><small class="stat-foot">Your personal target</small></article><article class="stat-card"><p>Workouts completed</p><div class="stat-value"><strong id="workoutCount">12</strong><small>sessions</small></div><small class="stat-foot">This month</small></article><article class="stat-card"><p>Total active time</p><div class="stat-value"><strong>9.5</strong><small>hours</small></div><small class="stat-foot">This month</small></article></div>
+        <article class="panel weight-panel"><div class="panel-head"><div><h3>Weight journey</h3><p class="muted">Track your progress over time</p></div><button class="outline-btn" id="logWeight">＋ Log weight</button></div><div class="weight-chart"><div class="weight-line"><span>76 kg</span><span>74 kg</span><span>72 kg</span><span>70 kg</span><span>68 kg</span></div><svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-label="Illustrative weight trend chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a8ef55" stop-opacity=".22"/><stop offset="1" stop-color="#a8ef55" stop-opacity="0"/></linearGradient></defs><path d="M0 42 C80 50 85 78 145 74 S225 95 280 100 S365 95 420 126 S520 125 560 145 S650 148 700 166 L700 210 L0 210Z" fill="url(#area)"/><path d="M0 42 C80 50 85 78 145 74 S225 95 280 100 S365 95 420 126 S520 125 560 145 S650 148 700 166" fill="none" stroke="#a8ef55" stroke-width="3" stroke-linecap="round"/><circle cx="700" cy="166" r="5" fill="#a8ef55"/></svg></div><div class="chart-months"><span>JUL 01</span><span>JUL 08</span><span>JUL 15</span><span>JUL 22</span><span>JUL 30</span></div><p class="chart-note">Demo trend data — log your weight to keep your own record.</p></article>
+        <div class="section-heading"><div><h2>Recent activity</h2><p class="muted">Your latest completed sessions</p></div></div><div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="page" id="goals">
+        <div class="page-title"><div><p class="eyebrow">A CLEAR PATH FORWARD</p><h1>Set goals. <em>Get there.</em></h1><p class="muted">Choose what matters to you and keep moving towards it.</p></div><span class="round-icon">◎</span></div>
+        <div class="goal-options" id="goalOptions"><button class="goal-option selected" data-goal="Build muscle"><span>↗</span><b>Build muscle</b><small>Build strength and lean mass</small></button><button class="goal-option" data-goal="Lose weight"><span>⌄</span><b>Lose weight</b><small>Build sustainable healthy habits</small></button><button class="goal-option" data-goal="Maintain fitness"><span>✦</span><b>Maintain fitness</b><small>Stay active and feel your best</small></button><button class="goal-option" data-goal="Improve stamina"><span>⚡</span><b>Improve stamina</b><small>Boost endurance and energy</small></button><button class="goal-option" data-goal="Increase strength"><span>◇</span><b>Increase strength</b><small>Get stronger, one rep at a time</small></button></div>
+        <article class="panel goal-editor"><div><p class="eyebrow">YOUR CURRENT FOCUS</p><h2 id="selectedGoal">Build muscle</h2><p class="muted">Your plan should fit your body, schedule and experience. Adjust your targets as you learn what works.</p></div><div class="goal-fields"><label>Daily steps target<input id="stepGoal" type="number" value="10000" min="1000"></label><label>Daily workout target (minutes)<input id="timeGoal" type="number" value="60" min="5"></label><button class="primary-btn" id="saveGoals">Save my goals</button></div></article>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="page-title"><div><p class="eyebrow">YOUR FITNESS IDENTITY</p><h1>Your <em>profile.</em></h1><p class="muted">Keep your personal details and preferences up to date.</p></div><span class="round-icon">♙</span></div>
+        <article class="panel profile-panel"><div class="profile-banner"><div class="profile-avatar" id="profileAvatar">A</div><div><h2 id="profileHeading">Alex Morgan</h2><p>FitTrack member · Keep showing up</p></div></div><form id="profileForm" class="profile-form"><label>Full name<input id="nameInput" value="Alex Morgan" required></label><label>Age<input id="ageInput" type="number" value="24" min="13" max="100"></label><label>Height (cm)<input id="heightInput" type="number" value="175" min="100" max="250"></label><label>Current weight (kg)<input id="weightInput" type="number" value="72.4" step=".1" min="25" max="300"></label><label>Target weight (kg)<input id="targetInput" type="number" value="68" step=".1" min="25" max="300"></label><label>Fitness level<select id="levelInput"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label><div class="form-actions"><button class="primary-btn" type="submit">Save profile</button><span id="profileSaved" class="saved-message"></span></div></form></article>
+        <p class="privacy-note">This demo stores your profile and activity in this browser using local storage. It does not create a secure account or sync data between devices.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
